@@ -37,10 +37,13 @@
   <link rel="apple-touch-icon" href="logo2.0.jpeg" />
   <link rel="manifest" href="manifest.json" />
 
+  <!-- Preload first cover for instant LCP -->
+  <link rel="preload" as="image" href="assets/cover-diseno-web.jpg" />
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -66,14 +69,13 @@
       <img src="logo2.0.jpeg" alt="INIT IDEA Logo" class="intro-logo" loading="eager" />
     </div>
     <div class="intro-title">INIT IDEA</div>
-    <div class="intro-bar" aria-hidden="true"><span></span></div>
   </div>
 
   <!-- CUSTOM ANIMATED CURSOR (Desktop hover pointers only) -->
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- FLOATING GLASS STUDIO NAVBAR -->
+  <!-- FLOATING STUDIO NAVBAR -->
   <nav class="studio-nav" id="studioNav" aria-label="Navegación principal">
     <a class="nav-brand" href="#home" aria-label="INIT IDEA Inicio">
       <span class="nav-logo-ring">
@@ -103,7 +105,7 @@
 
     <div class="nav-actions">
       <a
-        class="nav-pill nav-agent-pill magnetic"
+        class="nav-pill nav-agent-pill"
         href="https://ai.studio/apps/drive/1OHV2NEYXJLeBWvhMV8KQe_spqNI46zL2"
         target="_blank"
         rel="noopener noreferrer"
@@ -117,11 +119,11 @@
         </span>
       </a>
 
-      <button type="button" class="nav-pill nav-pill-icon magnetic" id="autoPlayToggle" title="Pausar o reanudar cambio automático" aria-label="Pausar o reanudar cambio automático" aria-pressed="true">
+      <button type="button" class="nav-pill nav-pill-icon" id="autoPlayToggle" title="Pausar o reanudar cambio automático" aria-label="Pausar o reanudar cambio automático" aria-pressed="true">
         <i class="fas fa-pause" aria-hidden="true"></i>
       </button>
 
-      <button type="button" class="nav-pill magnetic" id="langToggle" aria-label="Cambiar idioma">
+      <button type="button" class="nav-pill" id="langToggle" aria-label="Cambiar idioma">
         <i class="fas fa-globe" aria-hidden="true"></i>
         <span class="lang-es">EN</span><span class="lang-en">ES</span>
       </button>
@@ -129,42 +131,29 @@
   </nav>
 
   <!-- ============================================================
-       HERO: DYNAMIC MORPHING COVER STAGE (Replaces MacBook Carousel)
+       HERO: DYNAMIC MORPHING COVER STAGE (60fps GPU-Optimized)
        ============================================================ -->
   <header class="cover-stage" id="home" role="banner">
-    <!-- Layer 0: Dynamic Video + Dual Clip-Path Crossfade Backdrops -->
+    <!-- Layer 0: Dual GPU-Crossfade Backdrops -->
     <div class="stage-media-wrap" aria-hidden="true">
-      <video
-        id="stageBgVideo"
-        class="stage-bg-video"
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="assets/cover-diseno-web.jpg"
-      >
-        <source src="assets/hero-video.mp4" type="video/mp4" />
-      </video>
       <div class="stage-bg-layer" id="stageBgA"></div>
       <div class="stage-bg-layer" id="stageBgB"></div>
     </div>
 
-    <!-- Vignette + Cursor Spotlight Gradient -->
     <div class="stage-vignette" aria-hidden="true"></div>
 
-    <!-- Layer 1: Dynamic Aurora Mesh Blobs + 3D Cyber Grid + Film Grain -->
+    <!-- Layer 1: Zero-Blur Radial Aurora Orbs + 3D Cyber Grid -->
     <div class="stage-aurora" aria-hidden="true">
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
       <div class="aurora-orb aurora-orb-3"></div>
     </div>
     <div class="stage-grid-3d" aria-hidden="true"></div>
-    <div class="stage-noise" aria-hidden="true"></div>
 
-    <!-- Layer 2: Interactive Particles & Constellation Canvas -->
+    <!-- Layer 2: Ultra-Lean Particle Canvas -->
     <canvas class="motion-canvas" id="motionCanvas" aria-hidden="true"></canvas>
 
-    <!-- Layer 3: Giant Kinetic Outline Watermark Typography -->
+    <!-- Layer 3: Giant Kinetic Outline Watermark -->
     <div class="stage-watermark" id="stageWatermark" aria-hidden="true">DESIGN</div>
 
     <!-- Layer 4: Foreground Split Showcase -->
@@ -185,11 +174,11 @@
         <div class="stage-chips" id="stageChips"></div>
 
         <div class="stage-actions">
-          <a class="btn-cyber magnetic" id="stagePrimaryCta" href="manual-comercial.html#que-hacemos">
+          <a class="btn-cyber" id="stagePrimaryCta" href="manual-comercial.html#que-hacemos">
             <span id="stagePrimaryCtaText">Explorar diseño web</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
-          <a class="btn-glass magnetic" href="#services">
+          <a class="btn-glass" href="#services">
             <i class="fas fa-th-large" aria-hidden="true"></i>
             <span class="lang-es">Ver todas las soluciones</span>
             <span class="lang-en">Explore all solutions</span>
@@ -199,14 +188,12 @@
 
       <!-- Right Interactive 3D Holographic Stage Card -->
       <div class="stage-visual">
-        <!-- Animated SVG Orbital Ring -->
         <svg class="orbital-svg" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="184" />
           <circle class="orbital-inner" cx="200" cy="200" r="152" />
         </svg>
 
         <div class="holo-card-shell" id="holoCardShell">
-          <!-- 3D Floating Top Badge -->
           <div class="float-badge float-badge-top" aria-hidden="true">
             <span class="float-icon"><i class="fas fa-pen-ruler" id="badgeTopIcon"></i></span>
             <span class="float-meta">
@@ -217,7 +204,7 @@
 
           <a class="holo-card" id="holoCard" href="manual-comercial.html#que-hacemos">
             <div class="holo-card-inner">
-              <img class="holo-media" id="holoMedia" src="assets/cover-diseno-web.jpg" alt="INIT IDEA" loading="eager" />
+              <img class="holo-media" id="holoMedia" src="assets/cover-diseno-web.jpg" alt="INIT IDEA" loading="eager" decoding="async" />
               <div class="holo-overlay-grad" aria-hidden="true"></div>
               <div class="holo-glare" id="holoGlare" aria-hidden="true"></div>
               <div class="holo-card-footer">
@@ -232,7 +219,6 @@
             </div>
           </a>
 
-          <!-- 3D Floating Bottom Badge -->
           <div class="float-badge float-badge-bottom" aria-hidden="true">
             <span class="float-icon"><i class="fas fa-bolt"></i></span>
             <span class="float-meta">
@@ -242,9 +228,8 @@
           </div>
         </div>
 
-        <!-- Stage Navigation Controls -->
         <div class="stage-nav-arrows">
-          <button type="button" class="stage-arrow magnetic" id="stagePrev" aria-label="Portada anterior">
+          <button type="button" class="stage-arrow" id="stagePrev" aria-label="Portada anterior">
             <i class="fas fa-chevron-left" aria-hidden="true"></i>
           </button>
           <span class="swipe-hint">
@@ -252,7 +237,7 @@
             <span class="lang-en">Pick or swipe cover</span>
             <i class="fas fa-hand-pointer" aria-hidden="true"></i>
           </span>
-          <button type="button" class="stage-arrow magnetic" id="stageNext" aria-label="Siguiente portada">
+          <button type="button" class="stage-arrow" id="stageNext" aria-label="Siguiente portada">
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
@@ -261,7 +246,6 @@
 
     <!-- Layer 5: Interactive Bottom Cover Selector Dock -->
     <div class="cover-dock-wrap" aria-label="Selector interactivo de portadas">
-      <!-- Mobile Category Filter Strip -->
       <div class="dock-mobile-cats" role="tablist" aria-label="Filtrar categorías">
         <button type="button" class="mobile-cat-pill is-active" data-filter-cat="all">
           <span class="lang-es">Todos (13)</span><span class="lang-en">All (13)</span>
@@ -296,7 +280,6 @@
         <span class="marquee-item"><i class="fas fa-bolt"></i> MENÚS QR</span>
         <span class="marquee-item"><i class="fas fa-bolt"></i> MARKETING &amp; ADS</span>
         <span class="marquee-item"><i class="fas fa-bolt"></i> MOTION DESIGN</span>
-        <!-- Duplicate track for seamless loop -->
         <span class="marquee-item"><i class="fas fa-bolt"></i> DISEÑO WEB</span>
         <span class="marquee-item"><i class="fas fa-bolt"></i> IA APLICADA</span>
         <span class="marquee-item"><i class="fas fa-bolt"></i> INVITACIONES 3D</span>
@@ -363,20 +346,8 @@
     </section>
   </main>
 
-  <!-- FOOTER with lazy video background -->
+  <!-- LIGHTWEIGHT SLEEK FOOTER -->
   <footer class="studio-footer" role="contentinfo">
-    <video
-      id="footerVideo"
-      class="footer-bg lazy-video"
-      muted
-      loop
-      playsinline
-      preload="none"
-      data-src="assets/footer.mp4"
-      poster="assets/footer-poster.jpg"
-      aria-hidden="true"
-    ></video>
-
     <div class="footer-glass">
       <div class="footer-brand">
         <h4>INIT IDEA</h4>
